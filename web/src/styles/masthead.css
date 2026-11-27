@@ -1,0 +1,14 @@
+.masthead { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; background: var(--bg); border-bottom: 1px solid transparent; transition: border-color .2s; }
+.masthead.is-scrolled { border-bottom-color: var(--rule); }
+.masthead__row { display: flex; align-items: center; gap: 32px; min-height: 72px; }
+.mainnav { display: flex; gap: 4px 28px; margin-right: auto; }
+.mainnav a { position: relative; padding: 8px 0; color: var(--ink); font-weight: 600; font-size: 1rem; text-decoration: none; }
+.mainnav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 2px; height: 2px; background: currentColor; transition: right .2s var(--ease); }
+.mainnav a:hover::after, .mainnav a[aria-current="true"]::after { right: 0; }
+.prefs { display: flex; gap: 8px; margin-left: auto; }
+.pref { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 12px; border: 1.5px solid var(--rule-2); border-radius: var(--r); background: transparent; color: var(--ink); font-weight: 700; font-size: .9375rem; cursor: pointer; }
+.pref:hover { border-color: var(--ink); }
+.pref[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.pref svg { width: 20px; height: 20px; }
+@media (max-width: 1000px) { .mainnav { display: none; } }
+@media (max-width: 520px) { .pref__label { display: none; } }

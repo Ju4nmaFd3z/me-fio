@@ -1,0 +1,65 @@
+/* Botones: rectángulos firmes, como los de un formulario */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 20px;
+  border: 2px solid var(--ink); border-radius: var(--r);
+  background: transparent; color: var(--ink);
+  font-size: 1.0625rem; font-weight: 700; line-height: 1.15; text-decoration: none;
+  cursor: pointer; transition: background .15s, color .15s, border-color .15s, transform .1s;
+}
+.btn svg { width: 22px; height: 22px; flex: none; }
+.btn:active { transform: translateY(2px); }
+.btn:disabled { cursor: progress; opacity: .7; }
+.btn--s { min-height: 46px; padding: 0 16px; font-size: 1rem; }
+.btn--ink { background: var(--ink); color: var(--bg); }
+.btn--ink:hover { background: var(--pen); border-color: var(--pen); color: var(--bg); }
+.btn--line:hover { background: var(--ink); color: var(--bg); }
+.btn--paper { background: var(--band-ink); border-color: var(--band-ink); color: #18171C; }
+.btn--paper:hover { background: var(--marker); border-color: var(--marker); }
+.btn--onred { border-color: #fff; color: #fff; }
+.btn--onred:hover { background: #fff; color: #B3261E; }
+.btn--stamp {
+  width: 100%; min-height: 64px; font-size: 1.3125rem; font-weight: 800;
+  background: var(--ink); color: var(--bg); border-color: var(--ink);
+  box-shadow: 0 4px 0 var(--rule-2);
+}
+.btn--stamp svg { width: 28px; height: 28px; }
+.btn--stamp:hover { background: var(--pen); border-color: var(--pen); }
+.btn--stamp:active { transform: translateY(4px); box-shadow: 0 0 0 var(--rule-2); }
+
+/* Marca */
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 800; font-size: 1.25rem; letter-spacing: -.01em; text-decoration: none; }
+.brand__mark { width: 34px; height: 34px; color: var(--ink); flex: none; }
+.brand--light { color: var(--band-ink); --bg: var(--band); }
+.brand--light .brand__mark { color: var(--band-ink); }
+
+/* Hoja de papel */
+.sheet { background: var(--sheet); box-shadow: var(--shadow-paper); border-radius: 2px; }
+
+/* Sello de goma: marco y figura con textura de tinta, palabra nítida */
+.stamp {
+  --c: var(--ink);
+  position: absolute; z-index: 3;
+  display: inline-grid; grid-template-columns: auto auto; align-items: center; gap: 14px;
+  padding: 14px 24px 14px 16px;
+  color: var(--c);
+  transform: rotate(var(--rot, -8deg));
+  mix-blend-mode: var(--blend);
+  pointer-events: none;
+}
+.stamp__frame { position: absolute; inset: 0; border: 4px solid currentColor; border-radius: 8px; filter: url(#ink); }
+.stamp__frame::after { content: ""; position: absolute; inset: 4px; border: 1.5px solid currentColor; border-radius: 4px; }
+.stamp__icon { width: 58px; height: 58px; filter: url(#ink); }
+.stamp__word { font-size: 2.125rem; font-weight: 800; line-height: 1; letter-spacing: .04em; text-transform: uppercase; }
+.stamp__word small { display: block; margin-top: 6px; font-size: 1rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.stamp--ok { --c: var(--ok); }
+.stamp--ask { --c: var(--ask); }
+.stamp--stop { --c: var(--stop); }
+.stamp--static { position: relative; }
+.stamp.is-slammed { animation: slam .46s cubic-bezier(.3, 1.35, .45, 1) both; }
+@keyframes slam {
+  0%   { opacity: 0; transform: rotate(var(--rot, -8deg)) translateY(-40px) scale(1.9); }
+  55%  { opacity: 1; }
+  72%  { transform: rotate(var(--rot, -8deg)) translateY(0) scale(.96); }
+  100% { opacity: 1; transform: rotate(var(--rot, -8deg)) scale(1); }
+}

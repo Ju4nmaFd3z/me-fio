@@ -1,0 +1,17 @@
+.shield { background: var(--stop-bg); }
+.phrases { list-style: none; padding: 0; }
+.phrase { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 32px; align-items: center; padding: clamp(22px, 3vw, 36px) 0; border-top: 2px solid var(--stop); }
+.phrase:last-child { border-bottom: 2px solid var(--stop); }
+.phrase q { quotes: "«" "»"; font-size: clamp(1.75rem, .9rem + 3.2vw, 4.125rem); font-weight: 800; line-height: 1.02; letter-spacing: -.025em; }
+.phrase__acts { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 680px) { .phrase { grid-template-columns: minmax(0, 1fr); } }
+
+.fullscreen { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; justify-content: center; gap: 32px; background: #B3261E; color: #fff;
+  padding: max(32px, env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) max(32px, env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px)); }
+@media (min-width: 760px) { .fullscreen { padding-left: max(72px, env(safe-area-inset-left, 0px)); padding-right: max(72px, env(safe-area-inset-right, 0px)); } }
+.fullscreen__label { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.25rem; --on-ink: #B3261E; }
+.fullscreen__label svg { width: 48px; height: 48px; color: #fff; }
+.fullscreen__text { font-size: clamp(2.75rem, .8rem + 8vw, 9.5rem); font-weight: 800; line-height: .98; letter-spacing: -.035em; max-width: 14ch; outline: none; }
+.fullscreen.is-open .fullscreen__text { animation: write .5s var(--ease) both; }
+.fullscreen .btn { align-self: flex-start; }
+.fullscreen :focus-visible { outline-color: #fff; }

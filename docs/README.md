@@ -1,0 +1,10 @@
+# Documentación
+
+| Documento | Qué tiene |
+|---|---|
+| [01-propuesta.md](01-propuesta.md) | El problema, la solución y qué hace y no hace la app |
+| [02-investigacion.md](02-investigacion.md) | Datos, apps parecidas y por qué esta no existe |
+| [03-diseno.md](03-diseno.md) | Concepto visual, colores, tipografía y referencias |
+| [04-accesibilidad.md](04-accesibilidad.md) | Cómo cumple WCAG 2.2 AA y la lectura fácil |
+| [05-arquitectura-web.md](05-arquitectura-web.md) | Módulos de la landing y cómo añadir un ejemplo |
+| [06-fuentes.md](06-fuentes.md) | Fuentes citadas |

@@ -1,0 +1,32 @@
+# ¿Me fío?
+
+App Android en lectura fácil que explica las cartas y los mensajes que te piden algo (dinero, un código, tus datos, una firma), te dice cómo comprobarlos por un canal oficial y te deja preguntar a una persona de apoyo que tú eliges. **Nunca decide por ti.**
+
+Proyecto del CPIFP Alan Turing (Málaga) para el hackathon de accesibilidad e inclusión del 3 de diciembre, Día Internacional de las Personas con Discapacidad.
+
+**Equipo (2.º DAM):** Juanma Fernández.
+
+## Estructura
+
+```
+me-fio/
+├── web/        Landing del proyecto (Vite, HTML + CSS + JS por módulos)
+├── app/        App Android (Kotlin + Jetpack Compose) — en preparación
+└── docs/       Documentación del proyecto
+    ├── entregables/   Ficha del prototipo (PDF de entrega)
+```
+
+## Arrancar la web
+
+```bash
+cd web
+npm install
+npm run dev       # http://localhost:5173
+npm run build     # genera web/dist, lista para Vercel o cualquier hosting estático
+```
+
+En Vercel: importa el repositorio, carpeta raíz `web`, framework «Vite». No hace falta configurar nada más.
+
+## Documentación
+
+Empieza por [docs/README.md](docs/README.md).
