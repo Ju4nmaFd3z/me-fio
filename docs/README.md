@@ -1,5 +1,8 @@
 # Documentación
 
+- **Web:** https://mefio.vercel.app
+- **Código:** https://github.com/Ju4nmaFd3z/me-fio
+
 | Documento | Qué tiene |
 |---|---|
 | [01-propuesta.md](01-propuesta.md) | El problema, la solución y qué hace y no hace la app |
