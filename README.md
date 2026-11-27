@@ -2,7 +2,7 @@
 
 **Antes de decir sí, pregunta.**
 
-[Ver la web](https://mefio.vercel.app) · [Ficha del prototipo (PDF)](docs/entregables/Ficha_prototipo_MeFio.pdf) · [Documentación](docs/README.md)
+[Ver la web](https://mefio.vercel.app) · [Código en GitHub](https://github.com/Ju4nmaFd3z/me-fio) · [Ficha del prototipo (PDF)](docs/entregables/Ficha_prototipo_MeFio.pdf) · [Documentación](docs/README.md)
 
 App Android en lectura fácil que explica las cartas y los mensajes que te piden algo (dinero, un código, tus datos, una firma), te dice cómo comprobarlos por un canal oficial y te deja preguntar a una persona de apoyo que tú eliges. **Nunca decide por ti.**
 
