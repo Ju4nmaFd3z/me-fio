@@ -1,0 +1,70 @@
+/* Concepto: papeles sobre una mesa. Bolígrafo azul para lo que explica la app,
+   rotulador amarillo para lo que encuentra y tinta de sello para el veredicto. */
+:root {
+  color-scheme: light;
+  --bg: #ECEAE3;          /* La mesa */
+  --bg-2: #E3E0D6;
+  --sheet: #FBFAF6;       /* El papel */
+  --ink: #18171C;
+  --ink-2: #47443E;
+  --ink-3: #5B5851;
+  --rule: #CCC8BC;
+  --rule-2: #A9A497;
+  --pen: #2335A8;         /* Bolígrafo azul */
+  --pen-2: #1A2786;
+  --marker: #FFE36E;      /* Rotulador */
+  --ok: #11704A;
+  --ask: #865500;
+  --stop: #B3261E;
+  --on-ink: #FFFFFF;
+  --ok-bg: #DDEBE2;
+  --ask-bg: #F2E6D0;
+  --stop-bg: #F5E2DE;
+  --band: #18171C;
+  --band-ink: #F1EEE8;
+  --band-ink-2: #C9C5BC;
+  --focus: #2335A8;
+  --blend: multiply;
+  --shadow-paper: 0 1px 1px rgba(45, 38, 20, .06), 0 14px 30px -16px rgba(45, 38, 20, .32);
+  --shadow-lift: 0 2px 2px rgba(45, 38, 20, .06), 0 22px 40px -18px rgba(45, 38, 20, .38);
+
+  --f: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-mono: "Atkinson Hyperlegible Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --wrap: 1240px;
+  --gutter: max(20px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(20px, env(safe-area-inset-right, 0px));
+  --r: 6px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #131316;
+  --bg-2: #1A1A1F;
+  --sheet: #202027;
+  --ink: #F1EEE8;
+  --ink-2: #C9C5BC;
+  --ink-3: #AAA69D;
+  --rule: #36363E;
+  --rule-2: #55555F;
+  --pen: #A9B7FF;
+  --pen-2: #C9D1FF;
+  --marker: #FFE36E;
+  --ok: #4CC48C;
+  --ask: #F0B43C;
+  --stop: #FF8A7A;
+  --on-ink: #131316;
+  --ok-bg: #16291F;
+  --ask-bg: #2E2412;
+  --stop-bg: #2E1714;
+  --band: #0B0B0E;
+  --band-ink: #F1EEE8;
+  --band-ink-2: #B9B5AC;
+  --focus: #FFD23F;
+  --blend: normal;
+  --shadow-paper: 0 1px 1px rgba(0, 0, 0, .4), 0 16px 34px -18px rgba(0, 0, 0, .8);
+  --shadow-lift: 0 2px 2px rgba(0, 0, 0, .4), 0 24px 44px -18px rgba(0, 0, 0, .85);
+}
+
+:root.big { font-size: 118.75%; }

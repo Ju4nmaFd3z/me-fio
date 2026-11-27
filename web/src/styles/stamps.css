@@ -1,0 +1,9 @@
+/* Los tres sellos, impresos en una hoja */
+.sheet--sellos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: clamp(28px, 4vw, 56px) clamp(20px, 3vw, 48px); gap: 32px clamp(20px, 3vw, 48px); }
+.impression { display: grid; gap: 22px; justify-items: start; min-width: 0; }
+.impression .stamp { --rot: -5deg; }
+.impression:nth-child(2) .stamp { --rot: 3deg; }
+.impression:nth-child(3) .stamp { --rot: -2deg; }
+.impression figcaption { max-width: 30ch; color: var(--ink-2); }
+.impression figcaption b { display: block; color: var(--ink); }
+@media (max-width: 900px) { .sheet--sellos { grid-template-columns: minmax(0, 1fr); } }

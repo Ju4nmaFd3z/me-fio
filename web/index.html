@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Me fío?</title>
+<meta name="description" content="¿Me fío? explica en lectura fácil las cartas y los mensajes que te piden algo, te ayuda a comprobarlos y a decidir con apoyo.">
+<meta property="og:title" content="¿Me fío? Antes de decir sí, pregunta.">
+<meta property="og:description" content="App en lectura fácil para entender cartas y mensajes que te piden algo, comprobarlos y decidir con apoyo. Proyecto del CPIFP Alan Turing.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta name="theme-color" content="#ECEAE3">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap">
+<script>try{if(localStorage.getItem("mefio-theme")==="dark")document.documentElement.dataset.theme="dark";if(localStorage.getItem("mefio-big")==="1")document.documentElement.classList.add("big")}catch(e){}</script>
+<script type="module" src="./src/main.js"></script>
+</head>
+<body>
+
+<!-- Iconos, sellos y textura de tinta -->
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.55" result="mask"/>
+      <feComposite in="SourceGraphic" in2="mask" operator="in" result="eroded"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="1" seed="2" result="warp"/>
+      <feDisplacementMap in="eroded" in2="warp" scale="2.2"/>
+    </filter>
+    <symbol id="p-quien" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="8"/><path d="M9 42c1.5-9 7.5-14 15-14s13.5 5 15 14"/></g></symbol>
+    <symbol id="p-dinero" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M30 16.5a8.5 8.5 0 1 0 0 15M13 21h12M13 27h12"/></g></symbol>
+    <symbol id="p-codigo" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="4" width="22" height="40" rx="4"/><path d="M21 38h6"/></g><g fill="currentColor"><circle cx="19" cy="20" r="2.4"/><circle cx="24" cy="20" r="2.4"/><circle cx="29" cy="20" r="2.4"/></g></symbol>
+    <symbol id="p-cita" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="36" height="33" rx="4"/><path d="M6 19h36M16 5v8M32 5v8M17 30l5 5 9-10"/></g></symbol>
+    <symbol id="p-hacer" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24h28M26 13l11 11-11 11"/></g></symbol>
+    <symbol id="p-carta" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="38" height="28" rx="3"/><path d="M6 12l18 14 18-14"/></g></symbol>
+    <symbol id="p-sms" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10h34v22H22l-9 8v-8H7z"/></g></symbol>
+    <symbol id="p-apoyo" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="15" r="6"/><circle cx="33" cy="17" r="5"/><path d="M4 40c1-7 5.5-11 12-11s11 4 12 11M28 30c1.5-1 3.2-1.5 5-1.5 5 0 8.5 3.5 9.5 9"/></g></symbol>
+    <symbol id="p-sonido" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18h8l11-9v30l-11-9H8zM33 17a10 10 0 0 1 0 14M38 12a17 17 0 0 1 0 24"/></g></symbol>
+    <symbol id="p-grande" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18V6h12M30 6h12v12M42 30v12H30M18 42H6V30"/></g></symbol>
+    <symbol id="p-sello" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6h12v10l6 8H12l6-8zM8 30h32v6H8zM8 42h32"/></g></symbol>
+    <symbol id="i-si" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-no" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-espera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2.5"/></g></symbol>
+    <symbol id="i-copia" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></g></symbol>
+    <symbol id="i-texto" viewBox="0 0 24 24"><path d="M3 19L8.5 5h1L15 19M5 14h7M16.5 19l3.5-9 3.5 9M17.6 16h4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-tema" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></symbol>
+    <symbol id="i-otra" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="s-ok" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="currentColor"/><path d="M30 51l13 13 27-29" fill="none" stroke="var(--on-ink)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="s-ask" viewBox="0 0 100 100"><rect x="20" y="20" width="60" height="60" rx="6" transform="rotate(45 50 50)" fill="currentColor"/><path d="M40 40a10 10 0 1 1 14 9c-3 1.5-4 3-4 6v2" fill="none" stroke="var(--on-ink)" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="69" r="5" fill="var(--on-ink)"/></symbol>
+    <symbol id="s-stop" viewBox="0 0 100 100"><polygon points="33,6 67,6 94,33 94,67 67,94 33,94 6,67 6,33" fill="currentColor"/><path d="M28 50h44" stroke="var(--on-ink)" stroke-width="10" stroke-linecap="round"/></symbol>
+    <symbol id="logo" viewBox="0 0 48 48"><rect x="5" y="5" width="38" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(-6 24 24)"/><rect x="10" y="10" width="28" height="28" rx="2" fill="currentColor" transform="rotate(-6 24 24)"/><path d="M20 21a4.5 4.5 0 1 1 6 4c-1.4.7-2 1.5-2 3" fill="none" stroke="var(--bg)" stroke-width="3" stroke-linecap="round" transform="rotate(-6 24 24)"/><circle cx="24" cy="32" r="1.9" fill="var(--bg)" transform="rotate(-6 24 24)"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="masthead" id="masthead">
+  <div class="wrap masthead__row">
+    <a class="brand" href="#inicio" aria-label="¿Me fío?, ir al inicio"><svg class="brand__mark" aria-hidden="true"><use href="#logo"/></svg><span>¿Me fío?</span></a>
+    <nav class="mainnav" aria-label="Secciones">
+      <a href="#mesa">Pruébala</a>
+      <a href="#movil">En el móvil</a>
+      <a href="#sellos">Los sellos</a>
+      <a href="#apoyo">Tu apoyo</a>
+      <a href="#escudo">Frases escudo</a>
+    </nav>
+    <div class="prefs">
+      <button class="pref" id="pref-big" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-texto"/></svg><span class="pref__label">Letra grande</span></button>
+      <button class="pref" id="pref-theme" type="button" aria-label="Cambiar a modo oscuro"><svg aria-hidden="true"><use href="#i-tema"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- 1. Portada con la mesa de trabajo -->
+  <section class="hero" id="inicio" aria-labelledby="h-hero">
+    <div class="wrap">
+      <div class="hero__head">
+        <h1 class="hero__title" id="h-hero">Antes de decir sí, pregunta.</h1>
+        <p class="hero__lead">¿Te llega una carta con plazo o un mensaje que te pide dinero, un código o tus datos? <strong>¿Me fío?</strong> te lo explica con palabras fáciles, te dice cómo comprobarlo y te da los pasos. Decides tú.</p>
+      </div>
+
+      <div class="desk" id="mesa" aria-labelledby="h-desk">
+        <h2 class="vh" id="h-desk">Prueba la app con un ejemplo</h2>
+        <div class="desk__picker">
+          <fieldset class="pile">
+            <legend class="pile__legend">Elige qué te ha llegado</legend>
+            <label class="pile__item"><input type="radio" name="case" value="banco" checked><span class="pile__card"><svg aria-hidden="true"><use href="#p-sms"/></svg><span><b>SMS del banco</b><small>«Su cuenta ha sido bloqueada»</small></span></span></label>
+            <label class="pile__item"><input type="radio" name="case" value="marta"><span class="pile__card"><svg aria-hidden="true"><use href="#p-sms"/></svg><span><b>Mensaje de Marta</b><small>«¿Me pasas 20 € por Bizum?»</small></span></span></label>
+            <label class="pile__item"><input type="radio" name="case" value="padron"><span class="pile__card"><svg aria-hidden="true"><use href="#p-carta"/></svg><span><b>Carta del ayuntamiento</b><small>«Falta un documento»</small></span></span></label>
+          </fieldset>
+          <button class="btn btn--stamp" id="run" type="button"><svg aria-hidden="true"><use href="#p-sello"/></svg>¿Me fío?</button>
+          <p class="desk__hint" id="desk-hint">Pulsa el botón y mira el papel.</p>
+        </div>
+
+        <div class="desk__paper">
+          <article class="doc" id="doc" aria-labelledby="doc-title"></article>
+          <div class="stamp" id="stamp" hidden aria-hidden="true"></div>
+        </div>
+
+        <aside class="desk__notes" aria-labelledby="notes-h">
+          <h3 class="notes__h" id="notes-h">Lo que ha visto la app</h3>
+          <ol class="notes" id="notes"></ol>
+          <p class="notes__empty" id="notes-empty">Las señales aparecerán aquí, anotadas en el margen.</p>
+        </aside>
+      </div>
+      <p class="vh" id="announce" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- 2. Lo que ve la persona en el móvil -->
+  <section class="section phone-sec" id="movil" aria-labelledby="h-movil">
+    <div class="wrap phone-sec__grid">
+      <div class="phone-sec__text">
+        <h2 class="h2" id="h-movil">Así lo ves en tu móvil.</h2>
+        <p class="intro">La app convierte el mensaje en una tarjeta fácil. Siempre con el mismo orden, para que sepas dónde mirar.</p>
+        <dl class="legend">
+          <div><dt>El sello</dt><dd>Una forma, un color y una palabra. Se entiende sin leer.</dd></div>
+          <div><dt>Quién escribe y qué te pide</dt><dd>Con pictogramas y frases cortas. Lo puedes escuchar.</dd></div>
+          <div><dt>Los pasos</dt><dd>Qué hacer, en orden. Los marcas cuando los haces.</dd></div>
+          <div><dt>Qué pasa si…</dt><dd>Lo que ocurre si respondes y si no respondes.</dd></div>
+          <div><dt>Pregunto a mi apoyo</dt><dd>Mandas la tarjeta a la persona que tú eliges.</dd></div>
+        </dl>
+        <p class="phone-sec__case" id="phone-case" aria-live="polite"></p>
+      </div>
+      <div class="device" role="group" aria-label="Pantalla de la app">
+        <div class="device__screen">
+          <div class="device__bar" aria-hidden="true"><span>9:41</span><span class="device__cam"></span><span class="device__bat"></span></div>
+          <div class="device__app">
+            <div class="device__head"><svg aria-hidden="true"><use href="#logo"/></svg><b>¿Me fío?</b></div>
+            <div class="device__scroll" id="card"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Los sellos -->
+  <section class="section" id="sellos" aria-labelledby="h-sellos">
+    <div class="wrap">
+      <div class="lede">
+        <h2 class="h2" id="h-sellos">Tres sellos. Cada uno con su forma.</h2>
+        <p class="intro">No hace falta distinguir colores. La forma y la palabra dicen lo mismo que el color.</p>
+      </div>
+      <div class="sheet sheet--sellos">
+        <figure class="impression" data-s="ok">
+          <div class="stamp stamp--ok stamp--static" aria-hidden="true"><span class="stamp__frame"></span><svg class="stamp__icon"><use href="#s-ok"/></svg><span class="stamp__word">Parece seguro<small>No vemos peligro</small></span></div>
+          <figcaption><b>Círculo verde</b> No vemos señales de engaño. Aun así, te decimos dónde comprobarlo.</figcaption>
+        </figure>
+        <figure class="impression" data-s="ask">
+          <div class="stamp stamp--ask stamp--static" aria-hidden="true"><span class="stamp__frame"></span><svg class="stamp__icon"><use href="#s-ask"/></svg><span class="stamp__word">Pregunta<small>Antes de hacerlo</small></span></div>
+          <figcaption><b>Rombo ámbar</b> Te pide algo importante, como dinero o firmar. Habla antes con tu apoyo.</figcaption>
+        </figure>
+        <figure class="impression" data-s="stop">
+          <div class="stamp stamp--stop stamp--static" aria-hidden="true"><span class="stamp__frame"></span><svg class="stamp__icon"><use href="#s-stop"/></svg><span class="stamp__word">Para<small>Parece un engaño</small></span></div>
+          <figcaption><b>Octógono rojo</b> Tiene señales típicas de engaño. No pulses ni respondas.</figcaption>
+        </figure>
+      </div>
+      <p class="aside">Ningún sello asegura que un mensaje sea auténtico. Por eso la app siempre te dice dónde comprobarlo: el teléfono de tu banco, la sede electrónica o la oficina.</p>
+    </div>
+  </section>
+
+  <!-- 4. Persona de apoyo -->
+  <section class="section section--tint" id="apoyo" aria-labelledby="h-apoyo">
+    <div class="wrap">
+      <div class="lede">
+        <h2 class="h2" id="h-apoyo">Si dudas, se lo mandas a quien tú elijas.</h2>
+        <p class="intro">Tu persona de apoyo solo ve la tarjeta que tú le mandas. Te da su opinión con un botón. La decisión sigue siendo tuya.</p>
+      </div>
+      <div class="relay" id="relay">
+        <div class="relay__side" aria-labelledby="relay-you">
+          <p class="who" id="relay-you"><span class="who__av" aria-hidden="true">Tú</span><span><b>Tú</b><small>Te ha llegado un mensaje</small></span></p>
+          <div class="relay__slot" id="slot-you"></div>
+          <div class="relay__log" id="log-you" aria-live="polite"></div>
+        </div>
+        <div class="relay__path" aria-hidden="true"><svg viewBox="0 0 120 40" preserveAspectRatio="none"><path d="M4 20 C 40 -4, 80 44, 116 20"/></svg></div>
+        <div class="relay__side" aria-labelledby="relay-lucia">
+          <p class="who" id="relay-lucia"><span class="who__av" aria-hidden="true">L</span><span><b>Lucía</b><small>Tu hermana y tu persona de apoyo</small></span></p>
+          <div class="relay__slot" id="slot-lucia"><p class="relay__empty">Lucía no ve nada hasta que tú le mandas la tarjeta.</p></div>
+          <div class="relay__answers" id="answers" hidden>
+            <p class="relay__ask">¿Qué le dices?</p>
+            <button class="answer" type="button" data-s="ok"><svg aria-hidden="true"><use href="#i-si"/></svg>Es seguro</button>
+            <button class="answer" type="button" data-s="ask"><svg aria-hidden="true"><use href="#i-espera"/></svg>Espera, lo vemos juntos</button>
+            <button class="answer" type="button" data-s="stop"><svg aria-hidden="true"><use href="#i-no"/></svg>No lo hagas</button>
+          </div>
+        </div>
+      </div>
+      <div class="relay__controls">
+        <button class="btn btn--ink" id="relay-send" type="button"><svg aria-hidden="true"><use href="#p-apoyo"/></svg>Mandar a Lucía</button>
+        <button class="btn btn--line" id="relay-reset" type="button"><svg aria-hidden="true"><use href="#i-otra"/></svg>Empezar de nuevo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Apoyo, no control -->
+  <section class="section" id="ley" aria-labelledby="h-ley">
+    <div class="wrap">
+      <div class="lede">
+        <h2 class="h2" id="h-ley">Apoyo, no control.</h2>
+        <p class="intro">Desde 2021, la ley dice que las personas con discapacidad deciden por sí mismas, con los apoyos que necesiten.<sup><a href="#fuente-4" id="ref-4">4</a></sup> La app está hecha con esa idea.</p>
+      </div>
+      <div class="sheet form">
+        <div class="form__col">
+          <h3 class="form__h">Lo que hace</h3>
+          <ul class="form__list">
+            <li><span class="box box--yes" aria-hidden="true"></span>Te explica el mensaje con palabras fáciles y pictogramas.</li>
+            <li><span class="box box--yes" aria-hidden="true"></span>Te dice qué pasa si respondes y si no respondes.</li>
+            <li><span class="box box--yes" aria-hidden="true"></span>Te da los pasos de un trámite y te recuerda el plazo.</li>
+            <li><span class="box box--yes" aria-hidden="true"></span>Te dice dónde comprobarlo: teléfono, web u oficina oficial.</li>
+            <li><span class="box box--yes" aria-hidden="true"></span>Te ayuda a preguntar a quien tú elijas.</li>
+          </ul>
+        </div>
+        <div class="form__col">
+          <h3 class="form__h">Lo que nunca hace</h3>
+          <ul class="form__list">
+            <li><span class="box box--no" aria-hidden="true"></span>Leer tus mensajes sin que tú los compartas.</li>
+            <li><span class="box box--no" aria-hidden="true"></span>Pagar, firmar ni presentar trámites por ti.</li>
+            <li><span class="box box--no" aria-hidden="true"></span>Prometer que un mensaje es auténtico.</li>
+            <li><span class="box box--no" aria-hidden="true"></span>Decidir por ti o bloquear tu móvil.</li>
+            <li><span class="box box--no" aria-hidden="true"></span>Contar dónde estás o guardar tu DNI y tus datos del banco.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Frases escudo -->
+  <section class="section shield" id="escudo" aria-labelledby="h-escudo">
+    <div class="wrap">
+      <div class="lede">
+        <h2 class="h2" id="h-escudo">Frases escudo.</h2>
+        <p class="intro">Si alguien te mete prisa por teléfono o en la puerta, enséñale una frase en grande. Pulsa Mostrar y pon el móvil delante.</p>
+      </div>
+      <ul class="phrases">
+        <li class="phrase"><q>No doy códigos por teléfono.</q><span class="phrase__acts"><button class="btn btn--line btn--s" type="button" data-show="No doy códigos por teléfono."><svg aria-hidden="true"><use href="#p-grande"/></svg>Mostrar</button><button class="btn btn--line btn--s" type="button" data-copy="No doy códigos por teléfono."><svg aria-hidden="true"><use href="#i-copia"/></svg><span>Copiar</span></button></span></li>
+        <li class="phrase"><q>Lo consulto con mi persona de apoyo.</q><span class="phrase__acts"><button class="btn btn--line btn--s" type="button" data-show="Lo consulto con mi persona de apoyo."><svg aria-hidden="true"><use href="#p-grande"/></svg>Mostrar</button><button class="btn btn--line btn--s" type="button" data-copy="Lo consulto con mi persona de apoyo."><svg aria-hidden="true"><use href="#i-copia"/></svg><span>Copiar</span></button></span></li>
+        <li class="phrase"><q>Hoy no firmo nada. Déjeme el papel.</q><span class="phrase__acts"><button class="btn btn--line btn--s" type="button" data-show="Hoy no firmo nada. Déjeme el papel."><svg aria-hidden="true"><use href="#p-grande"/></svg>Mostrar</button><button class="btn btn--line btn--s" type="button" data-copy="Hoy no firmo nada. Déjeme el papel."><svg aria-hidden="true"><use href="#i-copia"/></svg><span>Copiar</span></button></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. Por qué -->
+  <section class="section" id="porque" aria-labelledby="h-porque">
+    <div class="wrap essay">
+      <h2 class="h2" id="h-porque">Por qué la hacemos.</h2>
+      <div class="essay__body">
+        <p>En España hay unas <strong>350.000 personas</strong> con discapacidad intelectual afectadas por la brecha digital.<sup><a href="#fuente-1" id="ref-1">1</a></sup> Casi la mitad, el <strong>47,1 %</strong>, tiene dificultades con los trámites por internet.<sup><a href="#fuente-2" id="ref-2">2</a></sup> Y el <strong>60 % de sus familias</strong> se preocupa por pedir ayudas y hacer trámites.<sup><a href="#fuente-3" id="ref-3">3</a></sup></p>
+        <p>Hay apps que simplifican textos y apps que detectan estafas. No hemos encontrado ninguna que haga las dos cosas y que, además, te deje decidir con alguien de confianza. Eso es lo que hace ¿Me fío?</p>
+      </div>
+      <ol class="sources" aria-label="Fuentes">
+        <li id="fuente-1"><a href="https://www.noticiasdenavarra.com/sociedad/2023/12/21/reivindican-inclusion-digital-personas-discapacidad-7667642.html">Plena inclusión, recogido por Noticias de Navarra (2023)</a>. <a href="#ref-1" aria-label="Volver a la nota 1">Volver</a></li>
+        <li id="fuente-2"><a href="https://riull.ull.es/xmlui/bitstream/handle/915/42553/La%20brecha%20digital%20en%20personas%20con%20discapacidad%20intelectual%20un%20estudio%20exploratorio..pdf?sequence=1">Estudio dicaTIC, citado por la Universidad de La Laguna</a>. <a href="#ref-2" aria-label="Volver a la nota 2">Volver</a></li>
+        <li id="fuente-3"><a href="https://www.plenainclusion.org/noticias/un-estudio-revela-cuales-son-principales-necesidades-de-informacion-y-formacion-de-las-familias-de-personas-con-discapacidad-intelectual-y-del-desarrollo/">Plena inclusión, encuesta a 1.669 familias</a>. <a href="#ref-3" aria-label="Volver a la nota 3">Volver</a></li>
+        <li id="fuente-4"><a href="https://plenainclusionmadrid.org/wp-content/uploads/2022/12/Cuadernillo-de-apoyo-Ley-8_21.pdf">Ley 8/2021, explicada en lectura fácil por Plena inclusión Madrid</a>. <a href="#ref-4" aria-label="Volver a la nota 4">Volver</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 8. Equipo -->
+  <section class="section signoff" id="equipo" aria-labelledby="h-equipo">
+    <div class="wrap">
+      <h2 class="h2" id="h-equipo">Lo firman.</h2>
+      <ul class="signatures">
+        <li><span class="sig__name">Juanma Fernández</span><span class="sig__role">2.º DAM</span></li>
+        <li><span class="sig__name">Víctor Pagola</span><span class="sig__role">2.º DAM</span></li>
+        <li><span class="sig__name">Marco Álvarez</span><span class="sig__role">2.º DAM</span></li>
+        <li><span class="sig__name">Curro Portillo</span><span class="sig__role">2.º DAM</span></li>
+      </ul>
+      <p class="signoff__place">CPIFP Alan Turing, Málaga. Hackathon de accesibilidad e inclusión por el 3 de diciembre, Día Internacional de las Personas con Discapacidad.</p>
+    </div>
+  </section>
+
+  <section class="closing" aria-labelledby="h-closing">
+    <div class="wrap closing__row">
+      <h2 class="closing__title" id="h-closing">Entender antes de actuar. Decidir con autonomía.</h2>
+      <a class="btn btn--paper" href="#mesa"><svg aria-hidden="true"><use href="#p-sello"/></svg>Probar otra vez</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <span class="brand brand--light"><svg class="brand__mark" aria-hidden="true"><use href="#logo"/></svg><span>¿Me fío?</span></span>
+      <p>Proyecto del CPIFP Alan Turing para el hackathon de accesibilidad e inclusión, curso 2026/27.</p>
+    </div>
+    <nav class="footer__nav" aria-label="Pie de página">
+      <a href="#mesa">Pruébala</a><a href="#movil">En el móvil</a><a href="#sellos">Los sellos</a><a href="#apoyo">Tu apoyo</a><a href="#escudo">Frases escudo</a><a href="#equipo">Quiénes somos</a>
+    </nav>
+    <p class="footer__note">Los mensajes y cartas de esta página son ejemplos inventados. ¿Me fío? ayuda a entender y a comprobar; no garantiza que un mensaje sea auténtico.</p>
+  </div>
+</footer>
+
+<div class="fullscreen" id="fullscreen" role="dialog" aria-modal="true" aria-labelledby="fullscreen-text" hidden>
+  <p class="fullscreen__label"><svg aria-hidden="true"><use href="#s-stop"/></svg>Frase escudo</p>
+  <p class="fullscreen__text" id="fullscreen-text" tabindex="-1"></p>
+  <button class="btn btn--onred" id="fullscreen-close" type="button"><svg aria-hidden="true"><use href="#i-no"/></svg>Cerrar</button>
+</div>
+
+</body>
+</html>
