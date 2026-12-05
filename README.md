@@ -34,7 +34,7 @@ Las herramientas antiestafas que existen dan por hecho que sabes leer bien y ent
 
 Convierte el mensaje en una **tarjeta en lectura fácil**:
 
-| | |
+| Parte | Qué hace |
 |---|---|
 | 🟢🔶🛑 **Sello** | Forma, color y palabra: círculo verde «Parece seguro», rombo ámbar «Pregunta», octógono rojo «Para». Nunca depende solo del color. |
 | 👤 **Quién, qué y cuándo** | Quién te escribe, qué te pide y hasta cuándo, con pictogramas. |
