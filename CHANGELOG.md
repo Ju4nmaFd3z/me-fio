@@ -8,6 +8,7 @@ Todos los cambios importantes del proyecto. Formato basado en [Keep a Changelog]
 - Guía de contribución, código de conducta, política de seguridad y hoja de ruta.
 - Plantillas de issues (fallo, propuesta, lectura fácil, ejemplo de engaño) y de pull request.
 - CI en GitHub Actions que compila la web en cada push y pull request.
+- Vite 8 y Node 22 para la web.
 - Dependabot para npm y GitHub Actions.
 - Resumen en inglés en el README.
 

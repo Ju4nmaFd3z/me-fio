@@ -71,7 +71,7 @@ me-fio/
 
 ## Arrancar la web
 
-Necesitas Node 20 o superior.
+Necesitas Node 22 o superior.
 
 ```bash
 cd web
