@@ -2,7 +2,7 @@
   "name": "me-fio-web",
   "version": "1.0.0",
   "private": true,
-  "description": "Landing de ¿Me fío?, proyecto del CPIFP Alan Turing para el hackathon del 3 de diciembre.",
+  "description": "Landing de ¿Me fío?, proyecto del CPIFP Alan Turing para su hackathon de accesibilidad e inclusión.",
   "homepage": "https://mefio.vercel.app",
   "license": "MIT",
   "repository": {
