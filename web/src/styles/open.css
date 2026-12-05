@@ -13,34 +13,52 @@
 /* Toda la ficha se puede pulsar; el foco sigue en el enlace */
 .way__link::after { content: ""; position: absolute; inset: 0; }
 
+/* Candidatura: una credencial de papel con matriz troquelada */
 .candidacy {
-  position: relative; overflow: hidden;
-  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 56px);
-  margin-top: clamp(40px, 5vw, 72px); padding: clamp(28px, 4vw, 48px) clamp(24px, 4vw, 56px);
-  border-left: 6px solid var(--pen);
+  --notch: 14px;
+  position: relative;
+  display: grid; grid-template-columns: clamp(150px, 16vw, 200px) minmax(0, 1fr);
+  max-width: 980px; margin: clamp(48px, 6vw, 88px) auto 0;
+  background: var(--sheet); box-shadow: var(--shadow-paper); border-radius: 10px;
+  transform: rotate(-.4deg);
+  /* Muescas a la altura del troquel, arriba y abajo */
+  -webkit-mask: radial-gradient(circle var(--notch) at var(--cut) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle var(--notch) at var(--cut) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+          mask: radial-gradient(circle var(--notch) at var(--cut) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle var(--notch) at var(--cut) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  --cut: clamp(150px, 16vw, 200px);
 }
-.candidacy::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: repeating-linear-gradient(0deg, transparent 0 31px, color-mix(in srgb, var(--pen) 6%, transparent) 31px 32px);
+.candidacy__stub {
+  display: grid; place-content: center; justify-items: center; gap: 10px;
+  padding: 32px 16px; border-right: 2px dashed var(--rule-2);
+  background: var(--band); color: var(--band-ink); border-radius: 10px 0 0 10px;
 }
-.candidacy__seal { position: relative; width: clamp(128px, 14vw, 168px); aspect-ratio: 1; color: var(--pen); transform: rotate(-12deg); mix-blend-mode: var(--blend); }
-.candidacy__ring { position: absolute; inset: 0; border: 4px solid currentColor; border-radius: 50%; filter: url(#ink); }
-.candidacy__ring::after { content: ""; position: absolute; inset: 7px; border: 1.5px solid currentColor; border-radius: 50%; }
-.candidacy__arc { position: absolute; inset: 0; width: 100%; height: 100%; filter: url(#ink); }
-.candidacy__arc text { fill: currentColor; font-family: var(--f-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0; }
-.candidacy__mark { position: absolute; inset: 31%; width: 38%; height: 38%; color: currentColor; --bg: var(--sheet); }
-.candidacy__body { position: relative; max-width: 60ch; }
-.candidacy__kicker { display: inline-block; margin-bottom: 12px; padding: 2px 10px; background: var(--marker); color: #18171C; font-family: var(--f-mono); font-size: .875rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
-.candidacy__h { font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.375rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.08; }
-.candidacy__body > p:not(.candidacy__kicker) { margin-top: 14px; color: var(--ink-2); }
-.candidacy__body .candidacy__fine { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--rule-2); color: var(--ink-3); font-size: .9375rem; }
+.candidacy__mark { flex: none; max-width: none; width: 56px; height: 56px; color: var(--band-ink); --bg: var(--band); }
+.candidacy__stub-label { font-family: var(--f-mono); font-size: .8125rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
+.candidacy__stub-year { font-size: 2rem; font-weight: 800; line-height: 1; letter-spacing: -.02em; color: var(--marker); }
+.candidacy__body { padding: clamp(28px, 4vw, 44px) clamp(24px, 4vw, 48px); min-width: 0; }
+.candidacy__kicker { font-family: var(--f-mono); font-size: .875rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--pen); }
+.candidacy__h { margin-top: 10px; font-size: clamp(2rem, 1.4rem + 2vw, 3rem); font-weight: 800; letter-spacing: -.025em; line-height: 1; }
+.candidacy__h::after { content: ""; display: block; width: 56px; height: 6px; margin-top: 16px; background: var(--marker); border-radius: 1px; }
+.candidacy__text { margin-top: 18px; max-width: 58ch; color: var(--ink-2); }
+.candidacy__fine { margin-top: 16px; color: var(--ink-3); font-size: .9375rem; }
 
 @media (max-width: 1100px) { .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) {
   .ways { grid-template-columns: minmax(0, 1fr); }
   .way:nth-child(n) { transform: none; }
-  .candidacy { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .candidacy {
+    grid-template-columns: minmax(0, 1fr); transform: none;
+    -webkit-mask: radial-gradient(circle var(--notch) at 0 var(--cut), #0000 98%, #000) left / 51% 100% no-repeat,
+                  radial-gradient(circle var(--notch) at 100% var(--cut), #0000 98%, #000) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle var(--notch) at 0 var(--cut), #0000 98%, #000) left / 51% 100% no-repeat,
+                  radial-gradient(circle var(--notch) at 100% var(--cut), #0000 98%, #000) right / 51% 100% no-repeat;
+    --cut: 112px;
+  }
+  .candidacy__stub { grid-auto-flow: column; height: 112px; padding: 0 24px; border-right: 0; border-bottom: 2px dashed var(--rule-2); border-radius: 10px 10px 0 0; gap: 14px; justify-content: start; align-items: center; }
+  .candidacy__kicker { font-size: .8125rem; letter-spacing: .02em; }
+  .candidacy__mark { width: 44px; height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .way, .way:nth-child(n), .way:hover { transform: none; }
+  .way, .way:nth-child(n), .way:hover, .candidacy { transform: none; }
 }
