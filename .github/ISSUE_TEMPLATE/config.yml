@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Aviso de seguridad o privacidad
+    url: https://github.com/Ju4nmaFd3z/me-fio/security/advisories/new
+    about: Para fallos de seguridad o privacidad, avisa en privado, no en una issue.
+  - name: Ver la web
+    url: https://mefio.vercel.app
+    about: Prueba la demo antes de abrir una issue.

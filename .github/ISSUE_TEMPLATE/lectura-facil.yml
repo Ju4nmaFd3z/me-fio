@@ -1,0 +1,28 @@
+name: Lectura fácil
+description: Un texto se puede entender mejor.
+title: "lectura fácil: "
+labels: [lectura fácil, accessibility]
+body:
+  - type: input
+    id: donde
+    attributes:
+      label: Dónde está el texto
+      placeholder: "Web, tarjeta del ejemplo del banco"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Texto actual
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Cómo lo dirías tú
+    validations:
+      required: true
+  - type: textarea
+    id: porque
+    attributes:
+      label: Por qué se entiende mejor

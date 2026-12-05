@@ -1,0 +1,43 @@
+name: Fallo
+description: Algo no funciona como debería.
+title: "fallo: "
+labels: [bug]
+body:
+  - type: dropdown
+    id: parte
+    attributes:
+      label: ¿Dónde pasa?
+      options: [Web, App Android, Documentación]
+    validations:
+      required: true
+  - type: textarea
+    id: que
+    attributes:
+      label: Qué pasa
+      description: Cuéntalo con tus palabras.
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Cómo repetirlo
+      placeholder: |
+        1. Abro…
+        2. Pulso…
+        3. Veo…
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Qué esperabas
+  - type: input
+    id: entorno
+    attributes:
+      label: Dispositivo y navegador o versión de Android
+      placeholder: "Pixel 7, Android 15, TalkBack activado"
+  - type: checkboxes
+    id: datos
+    attributes:
+      label: Privacidad
+      options:
+        - label: No he puesto datos reales (teléfonos, nombres, DNI, cuentas) en capturas ni textos.
+          required: true
