@@ -12,3 +12,7 @@ Pantallas previstas (las mismas que enseña la landing):
 6. **Ajustes**: letra grande, modo oscuro, persona de apoyo.
 
 Reglas que no se rompen: la app no lee mensajes sin que tú los compartas, no paga ni firma por ti y no promete que un mensaje sea auténtico.
+
+## Colaborar
+
+Mientras se sube el proyecto base, puedes ayudar revisando las pantallas previstas, los textos en lectura fácil o los ejemplos de engaños. Mira la [hoja de ruta](../ROADMAP.md) y la [guía de contribución](../CONTRIBUTING.md).
