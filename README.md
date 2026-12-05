@@ -100,8 +100,8 @@ Estudiantes de 2.º de DAM del CPIFP Alan Turing (Málaga):
 
 - **Juanma Fernández** ([@Ju4nmaFd3z](https://github.com/Ju4nmaFd3z)): coordinación y desarrollo
 - **Víctor Pagola** ([@Paagola](https://github.com/Paagola))
-- **Marco Álvarez**
-- **Curro Portillo**
+- **Marco Álvarez** ([@Maliketh4bc](https://github.com/Maliketh4bc))
+- **Curro Portillo** ([@CurroPG](https://github.com/CurroPG))
 
 ## Licencia
 
