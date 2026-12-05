@@ -5,10 +5,26 @@
 .mainnav a { position: relative; padding: 8px 0; color: var(--ink); font-weight: 600; font-size: 1rem; text-decoration: none; }
 .mainnav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 2px; height: 2px; background: currentColor; transition: right .2s var(--ease); }
 .mainnav a:hover::after, .mainnav a[aria-current="true"]::after { right: 0; }
-.prefs { display: flex; gap: 8px; margin-left: auto; }
+.prefs { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .pref { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 12px; border: 1.5px solid var(--rule-2); border-radius: var(--r); background: transparent; color: var(--ink); font-weight: 700; font-size: .9375rem; cursor: pointer; }
 .pref:hover { border-color: var(--ink); }
 .pref[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .pref svg { width: 20px; height: 20px; }
-@media (max-width: 1000px) { .mainnav { display: none; } }
-@media (max-width: 520px) { .pref__label { display: none; } }
+@media (max-width: 1000px) {
+  /* En pantallas estrechas, las secciones pasan a una segunda fila que se desliza */
+  .masthead__row { flex-wrap: wrap; gap: 0 16px; min-height: 64px; }
+  .masthead__row > .brand, .masthead__row > .prefs { min-height: 64px; }
+  .mainnav {
+    order: 3; flex: 1 0 100%; margin: 0 calc(-1 * var(--gutter-r)) 0 calc(-1 * var(--gutter));
+    padding: 0 var(--gutter-r) 6px var(--gutter); gap: 22px;
+    overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter) var(--gutter-r);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--gutter), #000 calc(100% - 32px), transparent);
+            mask-image: linear-gradient(90deg, transparent 0, #000 var(--gutter), #000 calc(100% - 32px), transparent);
+  }
+  .mainnav::-webkit-scrollbar { display: none; }
+  .mainnav a { flex: none; scroll-snap-align: start; min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; }
+}
+@media (min-width: 760px) and (max-width: 1000px) {
+  .mainnav { margin-inline: -48px; padding-inline: 48px; scroll-padding-inline: 48px; }
+}
+@media (max-width: 520px) { .pref__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
