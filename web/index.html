@@ -3,20 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>¿Me fío?</title>
-<meta name="description" content="¿Me fío? explica en lectura fácil las cartas y los mensajes que te piden algo, te ayuda a comprobarlos y a decidir con apoyo.">
+<title>¿Me fío? · Antes de decir sí, pregunta</title>
+<meta name="description" content="App en lectura fácil que explica las cartas y los mensajes que te piden dinero, un código o tus datos. Te dice cómo comprobarlos y te deja decidir con tu persona de apoyo. Código abierto.">
+<meta name="author" content="Juanma Fernández, Víctor Pagola, Marco Álvarez y Curro Portillo">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ECEAE3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131316" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://mefio.vercel.app/">
+
+<meta property="og:site_name" content="¿Me fío?">
 <meta property="og:title" content="¿Me fío? Antes de decir sí, pregunta.">
-<meta property="og:description" content="App en lectura fácil para entender cartas y mensajes que te piden algo, comprobarlos y decidir con apoyo. Proyecto del CPIFP Alan Turing.">
+<meta property="og:description" content="App en lectura fácil para entender cartas y mensajes que te piden algo, comprobarlos y decidir con apoyo. Código abierto, del CPIFP Alan Turing.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://mefio.vercel.app/">
-<link rel="canonical" href="https://mefio.vercel.app/">
-<meta name="theme-color" content="#ECEAE3">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap">
-<script>try{if(localStorage.getItem("mefio-theme")==="dark")document.documentElement.dataset.theme="dark";if(localStorage.getItem("mefio-big")==="1")document.documentElement.classList.add("big")}catch(e){}</script>
+<meta property="og:image" content="https://mefio.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="¿Me fío? Antes de decir sí, pregunta. Un mensaje falso del banco con el sello rojo «Para».">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="¿Me fío? Antes de decir sí, pregunta.">
+<meta name="twitter:description" content="App en lectura fácil para entender cartas y mensajes que te piden algo, comprobarlos y decidir con apoyo.">
+<meta name="twitter:image" content="https://mefio.vercel.app/og.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "¿Me fío?",
+  "alternateName": "Me fío",
+  "description": "App Android en lectura fácil que explica las cartas y los mensajes que te piden algo, te dice cómo comprobarlos por un canal oficial y te deja decidir con una persona de apoyo.",
+  "url": "https://mefio.vercel.app/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Android",
+  "inLanguage": "es",
+  "isAccessibleForFree": true,
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/Ju4nmaFd3z/me-fio",
+  "accessibilityFeature": ["largePrint", "highContrastDisplay", "readingOrder", "structuralNavigation", "ttsMarkup", "simplifiedText"],
+  "audience": { "@type": "PeopleAudience", "audienceType": "Personas con discapacidad intelectual, personas mayores y personas con dificultades de lectura" },
+  "author": [
+    { "@type": "Person", "name": "Juanma Fernández" },
+    { "@type": "Person", "name": "Víctor Pagola" },
+    { "@type": "Person", "name": "Marco Álvarez" },
+    { "@type": "Person", "name": "Curro Portillo" }
+  ],
+  "sourceOrganization": { "@type": "EducationalOrganization", "name": "CPIFP Alan Turing", "address": "Málaga, España" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+}
+</script>
+<script>try{var t=localStorage.getItem("mefio-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark";if(localStorage.getItem("mefio-big")==="1")document.documentElement.classList.add("big")}catch(e){}</script>
 <script type="module" src="./src/main.js"></script>
 </head>
 <body>
@@ -42,6 +81,9 @@
     <symbol id="p-sonido" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18h8l11-9v30l-11-9H8zM33 17a10 10 0 0 1 0 14M38 12a17 17 0 0 1 0 24"/></g></symbol>
     <symbol id="p-grande" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18V6h12M30 6h12v12M42 30v12H30M18 42H6V30"/></g></symbol>
     <symbol id="p-sello" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6h12v10l6 8H12l6-8zM8 30h32v6H8zM8 42h32"/></g></symbol>
+    <symbol id="p-code" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 14L5 24l11 10M32 14l11 10-11 10M27 9l-6 30"/></g></symbol>
+    <symbol id="p-rama" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="10" r="5"/><circle cx="14" cy="38" r="5"/><circle cx="34" cy="14" r="5"/><path d="M14 15v18M34 19c0 9-8 10-15 14"/></g></symbol>
+    <symbol id="i-ir" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-si" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-no" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
     <symbol id="i-espera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2.5"/></g></symbol>
@@ -67,6 +109,7 @@
       <a href="#sellos">Los sellos</a>
       <a href="#apoyo">Tu apoyo</a>
       <a href="#escudo">Frases escudo</a>
+      <a href="#abierto">Colabora</a>
     </nav>
     <div class="prefs">
       <button class="pref" id="pref-big" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-texto"/></svg><span class="pref__label">Letra grande</span></button>
@@ -275,6 +318,56 @@
     </div>
   </section>
 
+  <!-- 9. Código abierto y candidatura -->
+  <section class="section open" id="abierto" aria-labelledby="h-abierto">
+    <div class="wrap">
+      <div class="lede">
+        <h2 class="h2" id="h-abierto">Código abierto. Para que llegue a más gente.</h2>
+        <p class="intro">Todo el proyecto es libre: el código, los textos y el diseño. Una asociación, un colegio o un ayuntamiento lo pueden usar y adaptar a su gente. Y tú puedes ayudar aunque no sepas programar.</p>
+      </div>
+      <ul class="ways">
+        <li class="way sheet">
+          <svg class="way__icon" aria-hidden="true"><use href="#p-code"/></svg>
+          <h3 class="way__h">Mira el código</h3>
+          <p>La web, la app y la documentación, en GitHub.</p>
+          <a class="way__link" href="https://github.com/Ju4nmaFd3z/me-fio">Ver en GitHub<svg aria-hidden="true"><use href="#i-ir"/></svg></a>
+        </li>
+        <li class="way sheet">
+          <svg class="way__icon" aria-hidden="true"><use href="#p-apoyo"/></svg>
+          <h3 class="way__h">Elige una tarea</h3>
+          <p>Hay tareas pensadas para empezar. Algunas son de textos, no de código.</p>
+          <a class="way__link" href="https://github.com/Ju4nmaFd3z/me-fio/issues?q=is%3Aopen+label%3A%22good+first+issue%22">Ver tareas<span class="vh"> en GitHub</span><svg aria-hidden="true"><use href="#i-ir"/></svg></a>
+        </li>
+        <li class="way sheet">
+          <svg class="way__icon" aria-hidden="true"><use href="#p-sms"/></svg>
+          <h3 class="way__h">Cuéntanos un engaño</h3>
+          <p>¿Conoces un tipo de mensaje que engaña? Cuéntalo con un ejemplo inventado.</p>
+          <a class="way__link" href="https://github.com/Ju4nmaFd3z/me-fio/issues/new?template=ejemplo-engano.yml">Contar un engaño<span class="vh"> en GitHub</span><svg aria-hidden="true"><use href="#i-ir"/></svg></a>
+        </li>
+        <li class="way sheet">
+          <svg class="way__icon" aria-hidden="true"><use href="#p-rama"/></svg>
+          <h3 class="way__h">Úsalo y adáptalo</h3>
+          <p>Licencia MIT. Puedes copiarlo, traducirlo y cambiarlo sin pedir permiso.</p>
+          <a class="way__link" href="https://github.com/Ju4nmaFd3z/me-fio/blob/main/LICENSE">Leer la licencia<svg aria-hidden="true"><use href="#i-ir"/></svg></a>
+        </li>
+      </ul>
+
+      <aside class="candidacy sheet" aria-labelledby="h-candidacy">
+        <div class="candidacy__seal" aria-hidden="true">
+          <span class="candidacy__ring"></span>
+          <svg viewBox="0 0 120 120" class="candidacy__arc"><defs><path id="arc" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1 -88 0"/></defs><text textLength="270" lengthAdjust="spacing"><textPath href="#arc" textLength="270" lengthAdjust="spacing">CÓDIGO ABIERTO · CANDIDATURA · 2026 ·</textPath></text></svg>
+          <svg class="candidacy__mark"><use href="#logo"/></svg>
+        </div>
+        <div class="candidacy__body">
+          <p class="candidacy__kicker">Candidatura</p>
+          <h3 class="candidacy__h" id="h-candidacy">Candidatos al programa Claude for Open Source de Anthropic.</h3>
+          <p>Hemos presentado ¿Me fío? a este programa, que apoya a quienes crean y cuidan proyectos de código abierto. Nos ayudaría a terminar la app y a probarla con más personas.</p>
+          <p class="candidacy__fine">Es una candidatura. No significa que Anthropic respalde ni patrocine el proyecto.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
   <section class="closing" aria-labelledby="h-closing">
     <div class="wrap closing__row">
       <h2 class="closing__title" id="h-closing">Entender antes de actuar. Decidir con autonomía.</h2>
@@ -288,9 +381,13 @@
     <div>
       <span class="brand brand--light"><svg class="brand__mark" aria-hidden="true"><use href="#logo"/></svg><span>¿Me fío?</span></span>
       <p>Proyecto del CPIFP Alan Turing para el hackathon de accesibilidad e inclusión, curso 2026/27.</p>
+      <p class="footer__oss">Código abierto con <a href="https://github.com/Ju4nmaFd3z/me-fio/blob/main/LICENSE">licencia MIT</a>.</p>
     </div>
     <nav class="footer__nav" aria-label="Pie de página">
-      <a href="#mesa">Pruébala</a><a href="#movil">En el móvil</a><a href="#sellos">Los sellos</a><a href="#apoyo">Tu apoyo</a><a href="#escudo">Frases escudo</a><a href="#equipo">Quiénes somos</a>
+      <a href="#mesa">Pruébala</a><a href="#movil">En el móvil</a><a href="#sellos">Los sellos</a><a href="#apoyo">Tu apoyo</a><a href="#escudo">Frases escudo</a><a href="#equipo">Quiénes somos</a><a href="#abierto">Colabora</a>
+    </nav>
+    <nav class="footer__nav footer__nav--ext" aria-label="Proyecto en GitHub">
+      <a href="https://github.com/Ju4nmaFd3z/me-fio">Código en GitHub</a><a href="https://github.com/Ju4nmaFd3z/me-fio/tree/main/docs">Documentación</a><a href="https://github.com/Ju4nmaFd3z/me-fio/blob/main/ROADMAP.md">Hoja de ruta</a><a href="https://github.com/Ju4nmaFd3z/me-fio/blob/main/CONTRIBUTING.md">Cómo colaborar</a>
     </nav>
     <p class="footer__note">Los mensajes y cartas de esta página son ejemplos inventados. ¿Me fío? ayuda a entender y a comprobar; no garantiza que un mensaje sea auténtico.</p>
   </div>

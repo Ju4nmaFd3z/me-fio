@@ -1,0 +1,46 @@
+/* Código abierto: cuatro fichas para colaborar y la tarjeta de candidatura */
+.ways { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
+.way { position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 28px 24px 24px; transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+.way:nth-child(odd) { transform: rotate(-.6deg); }
+.way:nth-child(even) { transform: rotate(.5deg); }
+.way:hover, .way:focus-within { transform: rotate(0) translateY(-4px); box-shadow: var(--shadow-lift); }
+.way__icon { width: 44px; height: 44px; color: var(--pen); margin-bottom: 6px; }
+.way__h { font-size: 1.375rem; font-weight: 800; letter-spacing: -.01em; }
+.way p { color: var(--ink-2); font-size: 1.0625rem; line-height: 1.5; }
+.way__link { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 12px; min-height: 44px; font-weight: 700; }
+.way__link svg { width: 20px; height: 20px; flex: none; transition: transform .2s var(--ease); }
+.way__link:hover svg { transform: translateX(4px); }
+/* Toda la ficha se puede pulsar; el foco sigue en el enlace */
+.way__link::after { content: ""; position: absolute; inset: 0; }
+
+.candidacy {
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 56px);
+  margin-top: clamp(40px, 5vw, 72px); padding: clamp(28px, 4vw, 48px) clamp(24px, 4vw, 56px);
+  border-left: 6px solid var(--pen);
+}
+.candidacy::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, transparent 0 31px, color-mix(in srgb, var(--pen) 6%, transparent) 31px 32px);
+}
+.candidacy__seal { position: relative; width: clamp(128px, 14vw, 168px); aspect-ratio: 1; color: var(--pen); transform: rotate(-12deg); mix-blend-mode: var(--blend); }
+.candidacy__ring { position: absolute; inset: 0; border: 4px solid currentColor; border-radius: 50%; filter: url(#ink); }
+.candidacy__ring::after { content: ""; position: absolute; inset: 7px; border: 1.5px solid currentColor; border-radius: 50%; }
+.candidacy__arc { position: absolute; inset: 0; width: 100%; height: 100%; filter: url(#ink); }
+.candidacy__arc text { fill: currentColor; font-family: var(--f-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0; }
+.candidacy__mark { position: absolute; inset: 31%; width: 38%; height: 38%; color: currentColor; --bg: var(--sheet); }
+.candidacy__body { position: relative; max-width: 60ch; }
+.candidacy__kicker { display: inline-block; margin-bottom: 12px; padding: 2px 10px; background: var(--marker); color: #18171C; font-family: var(--f-mono); font-size: .875rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.candidacy__h { font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.375rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.08; }
+.candidacy__body > p:not(.candidacy__kicker) { margin-top: 14px; color: var(--ink-2); }
+.candidacy__body .candidacy__fine { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--rule-2); color: var(--ink-3); font-size: .9375rem; }
+
+@media (max-width: 1100px) { .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .ways { grid-template-columns: minmax(0, 1fr); }
+  .way:nth-child(n) { transform: none; }
+  .candidacy { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .way, .way:nth-child(n), .way:hover { transform: none; }
+}
