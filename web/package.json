@@ -5,7 +5,11 @@
   "description": "Landing de ¿Me fío?, proyecto del CPIFP Alan Turing para el hackathon del 3 de diciembre.",
   "homepage": "https://mefio.vercel.app",
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/Ju4nmaFd3z/me-fio.git", "directory": "web" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ju4nmaFd3z/me-fio.git",
+    "directory": "web"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -13,6 +17,9 @@
     "preview": "vite preview"
   },
   "devDependencies": {
-    "vite": "5.4.11"
+    "vite": "8.4.0"
+  },
+  "engines": {
+    "node": ">=22.12"
   }
 }
