@@ -1,0 +1,47 @@
+name: Ejemplo de engaño
+description: Cuéntanos un tipo de mensaje o carta que la app debería reconocer.
+title: "engaño: "
+labels: [contenido, ejemplo de engaño]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Importante:** inventa el ejemplo. No pegues mensajes reales con teléfonos, enlaces, nombres, DNI ni números de cuenta.
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo
+      options:
+        - Banco
+        - Paquetería
+        - Hacienda o Seguridad Social
+        - Suplantación de un familiar
+        - Compañía de luz, agua o teléfono
+        - Premio o sorteo
+        - Carta oficial real que cuesta entender
+        - Otro
+    validations:
+      required: true
+  - type: textarea
+    id: ejemplo
+    attributes:
+      label: Ejemplo inventado
+      placeholder: "Hola, soy tu hijo, se me ha roto el móvil. Escríbeme a este número nuevo…"
+    validations:
+      required: true
+  - type: textarea
+    id: pistas
+    attributes:
+      label: Pistas que lo delatan
+      description: Prisa, miedo, pedir un código, un enlace raro…
+  - type: textarea
+    id: comprobar
+    attributes:
+      label: Cómo se comprueba por un canal oficial
+  - type: checkboxes
+    id: datos
+    attributes:
+      label: Privacidad
+      options:
+        - label: El ejemplo es inventado y no contiene datos reales.
+          required: true

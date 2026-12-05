@@ -1,0 +1,28 @@
+name: Propuesta
+description: Una idea para mejorar ¿Me fío?.
+title: "propuesta: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qué problema resuelve
+      description: ¿A quién ayuda y en qué situación?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Tu idea
+    validations:
+      required: true
+  - type: checkboxes
+    id: reglas
+    attributes:
+      label: Reglas del proyecto
+      description: Lee las reglas en CONTRIBUTING.md.
+      options:
+        - label: La idea no hace que la app decida, pague o firme por la persona.
+          required: true
+        - label: La idea no necesita leer mensajes sin que la persona los comparta.
+          required: true
