@@ -9,6 +9,13 @@ Todos los cambios importantes del proyecto. Formato basado en [Keep a Changelog]
 - Plantillas de issues (fallo, propuesta, lectura fácil, ejemplo de engaño) y de pull request.
 - CI en GitHub Actions que compila la web en cada push y pull request.
 - Vite 8 y Node 22 para la web.
+- Web: sección «Código abierto» con formas de colaborar y tarjeta de candidatura al programa Claude for Open Source.
+- Web: navegación por secciones en móvil, modo oscuro según el sistema y fuentes servidas desde la propia web.
+- Web: imagen para redes, datos estructurados, manifest, iconos, robots.txt y sitemap.
+- Web: enlaces a GitHub, documentación, hoja de ruta y guía de contribución en el pie.
+
+### Corregido
+- Web: el botón de letra grande no tenía nombre accesible en móvil.
 - Dependabot para npm y GitHub Actions.
 - Resumen en inglés en el README.
 
