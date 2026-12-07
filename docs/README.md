@@ -11,3 +11,4 @@
 | [04-accesibilidad.md](04-accesibilidad.md) | Cómo cumple WCAG 2.2 AA y la lectura fácil |
 | [05-arquitectura-web.md](05-arquitectura-web.md) | Módulos de la landing y cómo añadir un ejemplo |
 | [06-fuentes.md](06-fuentes.md) | Fuentes citadas |
+| [07-lectura-facil.md](07-lectura-facil.md) | Ejemplos y reglas para escribir textos claros en la app y la web |

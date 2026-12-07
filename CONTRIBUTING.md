@@ -36,7 +36,7 @@ Si tu cambio toca un texto que ve la persona usuaria:
 - Números en cifra: «3 días», no «tres días».
 - Verbos de acción en los botones: «Pregunto a mi apoyo», «Llamo al banco».
 
-Más detalle en [docs/04-accesibilidad.md](docs/04-accesibilidad.md).
+Más detalle en [docs/04-accesibilidad.md](docs/04-accesibilidad.md) y en la [guía de lectura fácil](docs/07-lectura-facil.md).
 
 ## Preparar el entorno
 
