@@ -40,7 +40,7 @@ Un botón debe decir qué hace al pulsarlo. Usa verbos en primera persona cuando
 | Antes | Después |
 |---|---|
 | Aceptar | Entiendo el mensaje |
-| Continuar | Comprobar por un canal oficial |
+| Continuar | Compruebo por un canal oficial |
 | Enviar | Pregunto a mi apoyo |
 | Cerrar | Vuelvo al inicio |
 
@@ -76,7 +76,7 @@ Un ejemplo útil sigue este orden:
 
 1. Qué pasa: «Recibes un mensaje que te pide dinero».
 2. Qué puedes hacer: «Para y comprueba el mensaje por un canal oficial».
-3. A quién puedes preguntar: «Pregunto a mi apoyo si tienes dudas».
+3. A quién puedes preguntar: «Si tienes dudas, pulsa Pregunto a mi apoyo».
 4. Qué no debes hacer: «No compartas tu código de verificación».
 
 ## 8. Ejemplo completo

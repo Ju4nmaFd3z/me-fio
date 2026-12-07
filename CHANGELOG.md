@@ -18,6 +18,7 @@ Todos los cambios importantes del proyecto. Formato basado en [Keep a Changelog]
 - Web: el botón de letra grande no tenía nombre accesible en móvil.
 - Dependabot para npm y GitHub Actions.
 - Resumen en inglés en el README.
+- Guía de lectura fácil para quien colabora (`docs/07-lectura-facil.md`), gracias a [@NginxL](https://github.com/NginxL) en #13.
 
 ## [0.1.0] · 2026-12
 
