@@ -63,3 +63,7 @@
   72%  { transform: rotate(var(--rot, -8deg)) translateY(0) scale(.96); }
   100% { opacity: 1; transform: rotate(var(--rot, -8deg)) scale(1); }
 }
+/* Con letra grande en pantallas muy estrechas, los sellos de muestra no se salen */
+@media (max-width: 360px) {
+  .stamp--static { max-width: 100%; zoom: .85; }
+}
