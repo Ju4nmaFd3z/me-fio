@@ -29,4 +29,4 @@ Si ves o sufres algo que no cumple este código, escribe a la persona responsabl
 
 ## Consecuencias
 
-Según la gravedad, el equipo puede pedir una corrección, dar un aviso, apartar a alguien un tiempo o de forma definitiva del proyecto.
+Según la gravedad, la persona responsable del proyecto puede pedir una corrección, dar un aviso, apartar a alguien un tiempo o de forma definitiva del proyecto.

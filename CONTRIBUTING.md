@@ -13,7 +13,7 @@ Gracias por querer ayudar a ¿Me fío?. El proyecto es para personas que lo tien
 | Contar un tipo de engaño | Abre una issue con la plantilla **Ejemplo de engaño**. |
 | Avisar de un fallo | Abre una issue con la plantilla **Fallo**. |
 | Proponer una idea | Abre una issue con la plantilla **Propuesta**. |
-| Traducir | Abre una issue con el idioma y te ayudamos a empezar. |
+| Traducir | Abre una issue con el idioma y te ayudo a empezar. |
 
 ## Reglas que no se rompen
 
@@ -59,7 +59,7 @@ Necesitas Android Studio con JDK 17. Las instrucciones estarán en [app/README.m
 1. Haz un fork y crea una rama desde `main`: `feat/frases-escudo`, `fix/contraste-sello`, `docs/guia-traduccion`…
 2. Haz commits pequeños. Usamos mensajes **en inglés, cortos y en minúscula**: `add shield phrases screen`, `fix stamp contrast in dark mode`.
 3. Abre el pull request contra `main` y rellena la plantilla, incluida la lista de accesibilidad.
-4. Alguien del equipo lo revisa. Si hay cambios, los hablamos en el propio PR.
+4. Reviso cada PR. Si hay cambios, los hablamos en el propio PR.
 
 ## Accesibilidad mínima de cada PR
 

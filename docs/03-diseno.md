@@ -8,9 +8,9 @@ La web no imita una startup. Imita lo que pasa de verdad: un papel encima de la 
 - **Rotulador amarillo** que marca las frases importantes, con un número que enlaza con la nota del margen.
 - **Notas en boli azul** con lo que ha visto la app.
 - **Sello con textura de tinta** (filtro SVG) sobre el marco y la figura. La palabra queda nítida para que se lea.
-- **Notas al pie** de verdad en el texto de «Por qué la hacemos», en vez de cifras gigantes.
+- **Notas al pie** de verdad en el texto de «Por qué la hago», en vez de cifras gigantes.
 - **Formulario impreso** con casillas para «Lo que hace / Lo que nunca hace».
-- **Bloque de firmas** para el equipo.
+- **Firma** del autor al final.
 
 Solo hay un movimiento automático: la primera lectura de la mesa cuando entra en pantalla. Todo lo demás se mueve porque tú pulsas algo. Con «reducir movimiento» se muestra el resultado final al momento.
 

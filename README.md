@@ -15,7 +15,7 @@ te dice cómo comprobarlos por un canal oficial y te deja preguntar a una person
 [![Lectura fácil](https://img.shields.io/badge/lectura-f%C3%A1cil-c47a00.svg)](docs/04-accesibilidad.md)
 [![Contribuciones bienvenidas](https://img.shields.io/badge/contribuciones-bienvenidas-8a2be2.svg)](CONTRIBUTING.md)
 
-[Ver la web](https://mefio.vercel.app) · [Documentación](docs/README.md) · [Hoja de ruta](ROADMAP.md) · [Cómo colaborar](CONTRIBUTING.md) · [Ficha del prototipo (PDF)](docs/entregables/Ficha_prototipo_MeFio.pdf)
+[Ver la web](https://mefio.vercel.app) · [Documentación](docs/README.md) · [Hoja de ruta](ROADMAP.md) · [Cómo colaborar](CONTRIBUTING.md)
 
 </div>
 
@@ -57,7 +57,7 @@ Leer tus mensajes sin que tú los compartas · pagar, firmar o hacer trámites p
 | App Android (Kotlin + Jetpack Compose) | 🚧 En desarrollo |
 | Pruebas con usuarios reales y asociaciones | 📅 Previsto |
 
-El proyecto se presenta públicamente en el **hackathon de accesibilidad e inclusión del CPIFP Alan Turing** (Málaga). Lo que viene después está en la [hoja de ruta](ROADMAP.md).
+¿Me fío? es un proyecto independiente. Los próximos pasos están en la [hoja de ruta](ROADMAP.md).
 
 ## Estructura
 
@@ -94,11 +94,11 @@ Toda ayuda suma, y no hace falta programar:
 
 Empieza por la [guía de contribución](CONTRIBUTING.md). Todas las personas que participan siguen el [código de conducta](CODE_OF_CONDUCT.md).
 
-## Equipo
+## Autor
 
-Estudiantes de 2.º de DAM del CPIFP Alan Turing (Málaga):
+Creado y mantenido por **Juanma Fernández** ([@Ju4nmaFd3z](https://github.com/Ju4nmaFd3z)), desarrollador en Málaga.
 
-- **Juanma Fernández** ([@Ju4nmaFd3z](https://github.com/Ju4nmaFd3z)): coordinación y desarrollo
+Gracias a [quienes contribuyen](https://github.com/Ju4nmaFd3z/me-fio/graphs/contributors) al proyecto.
 
 ## Licencia
 
@@ -119,6 +119,6 @@ It is built for people with intellectual disabilities, older adults and anyone w
 - **Contributing:** code, plain-language reviews, fictional scam examples, translations and testing are all welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 - **License:** MIT, so NGOs, disability associations, schools and public bodies can fork and adapt it.
 
-Built by four 2nd-year app development students at CPIFP Alan Turing (Málaga, Spain) for the school's Accessibility & Inclusion Hackathon.
+An independent project created and maintained by Juanma Fernández ([@Ju4nmaFd3z](https://github.com/Ju4nmaFd3z)) in Málaga, Spain.
 
 </details>

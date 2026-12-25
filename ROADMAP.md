@@ -1,19 +1,19 @@
 # Hoja de ruta
 
-Lo que queremos hacer, por fases. Cada punto se convertirá en issues concretas.
+Lo que está previsto, por fases. Cada punto se convertirá en issues concretas.
 
 ## Fase 0 · Prototipo ✅
 
-- [x] Propuesta, investigación y comparativa con otras ideas.
+- [x] Propuesta e investigación.
 - [x] Diseño: sellos por forma, color y palabra; tarjeta en lectura fácil.
 - [x] Landing con demo interactiva en [mefio.vercel.app](https://mefio.vercel.app).
 - [x] Accesibilidad de la web: WCAG 2.2 AA, teclado, letra grande, voz.
 - [x] Licencia MIT, guías de contribución y CI de la web.
 
-## Fase 1 · Presentación en el hackathon
+## Fase 1 · Dar a conocer el proyecto
 
-- [ ] Presentación pública en el hackathon de accesibilidad e inclusión del CPIFP Alan Turing.
-- [ ] Recoger opiniones del jurado, profesorado y asistentes.
+- [ ] Buscar apoyos para terminar la app.
+- [ ] Recoger opiniones de personas usuarias, familias y profesionales.
 - [ ] Subir el proyecto base de la app Android.
 
 ## Fase 2 · Primera versión de la app

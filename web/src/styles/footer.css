@@ -10,7 +10,7 @@
 .footer__nav a:hover { text-decoration: underline; }
 .footer__nav { flex-direction: column; flex-wrap: nowrap; }
 .footer__nav a { min-height: 32px; display: inline-flex; align-items: center; }
-.footer__oss a { color: var(--band-ink); }
+.footer__grid > div:first-child p a { color: var(--band-ink); }
 .footer__note { grid-column: 1 / -1; max-width: none !important; padding-top: 18px; border-top: 1px solid rgba(241, 238, 232, .14); font-size: .875rem; }
 @media (max-width: 900px) { .footer__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .footer__grid > div:first-child { grid-column: 1 / -1; } }
 @media (max-width: 340px) { .footer__grid { grid-template-columns: minmax(0, 1fr); } }

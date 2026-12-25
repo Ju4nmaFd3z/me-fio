@@ -14,6 +14,6 @@
 | Detectores de estafas y filtros de SMS | Avisan de fraude | No explican cartas reales ni en lectura fácil |
 | Apps de supervisión familiar | Otra persona controla | Quitan la decisión a la persona |
 
-No hemos encontrado ninguna que junte las tres cosas: **entender**, **comprobar** y **decidir con apoyo elegido**. Ese hueco es ¿Me fío?.
+No he encontrado ninguna que junte las tres cosas: **entender**, **comprobar** y **decidir con apoyo elegido**. Ese hueco es ¿Me fío?.
 
 Fuentes completas en [06-fuentes.md](06-fuentes.md).

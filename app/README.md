@@ -1,6 +1,6 @@
 # App Android
 
-Aquí irá la app de ¿Me fío? en **Kotlin + Jetpack Compose**, a partir de la plantilla del centro.
+Aquí irá la app de ¿Me fío? en **Kotlin + Jetpack Compose**.
 
 Pantallas previstas (las mismas que enseña la landing):
 

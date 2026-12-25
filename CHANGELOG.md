@@ -14,6 +14,9 @@ Todos los cambios importantes del proyecto. Formato basado en [Keep a Changelog]
 - Web: imagen para redes, datos estructurados, manifest, iconos, robots.txt y sitemap.
 - Web: enlaces a GitHub, documentación, hoja de ruta y guía de contribución en el pie.
 
+### Cambiado
+- ¿Me fío? pasa a ser un proyecto independiente: autoría, licencia, web y documentación actualizadas.
+
 ### Corregido
 - Web: el botón de letra grande no tenía nombre accesible en móvil.
 - Dependabot para npm y GitHub Actions.
@@ -25,5 +28,4 @@ Todos los cambios importantes del proyecto. Formato basado en [Keep a Changelog]
 ### Añadido
 - Landing con demo interactiva: mesa de mensajes, tarjeta fácil en el móvil, sellos, frases escudo y relevo a la persona de apoyo.
 - Documentación: propuesta, investigación, diseño, accesibilidad, arquitectura web y fuentes.
-- Ficha del prototipo y comparativa del grupo en PDF.
 - Licencia MIT.

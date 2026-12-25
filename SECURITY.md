@@ -1,13 +1,13 @@
 # Seguridad y privacidad
 
-¿Me fío? trata con mensajes que pueden contener datos sensibles. Nos tomamos en serio cualquier fallo de seguridad o de privacidad.
+¿Me fío? trata con mensajes que pueden contener datos sensibles. Cualquier fallo de seguridad o de privacidad se trata con prioridad.
 
 ## Cómo avisar de un fallo
 
 **No abras una issue pública.** Usa el aviso privado de GitHub:
 [Report a vulnerability](https://github.com/Ju4nmaFd3z/me-fio/security/advisories/new).
 
-Cuéntanos qué has encontrado, cómo reproducirlo y qué impacto crees que tiene. Te responderemos en un plazo de 7 días.
+Cuéntanos qué has encontrado, cómo reproducirlo y qué impacto crees que tiene. Te responderé en un plazo de 7 días.
 
 ## Qué cuenta como fallo
 
